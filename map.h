@@ -3,7 +3,6 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include <climits>
 
 using namespace std;
 
@@ -16,15 +15,18 @@ class World {
         vector<int> previous;
         vector<bool> visited;
         int pos;
+        int towns;
 
         void connect(int v1, int v2, int w);
         int findSmallest();
-        int dijkstra(int start);
+        void dijkstra(int start);
         vector<int> reconstructPath(int start, int end);
+        void resetDijkstra();
 
     public:
         World();
 
         int getPlayerPosition();
         vector<int> pathfind(int start, int end);
+        void movePlayer(int np);
 };

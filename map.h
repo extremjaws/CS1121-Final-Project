@@ -6,7 +6,6 @@
 
 using namespace std;
 
-string towns[13] = {"Spokane", "Spokane Valley", "Deer Park", "Kettle Falls", "Republic", "Wilbur", "Moses Lake", "Ellensburg", "Yakima", "Tri-Cities", "Washtucna", "Pullman", "Oakesdale"};
 
 class World {
     private:
@@ -29,4 +28,5 @@ class World {
         int getPlayerPosition();
         vector<int> pathfind(int start, int end);
         void movePlayer(int np);
+        void printPath(vector<int> p);
 };

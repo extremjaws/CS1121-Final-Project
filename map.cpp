@@ -3,24 +3,27 @@
 
 using namespace std;
 
-World::World() : distances(6,INT_MAX), previous(6,-1), visited(6, false) {
-    connect(0,1,1); towns++;
-    connect(0,2,2); towns++;
-    connect(2,3,3); towns++;
-    connect(3,4,2); towns++;
-    connect(4,5,6); towns++;
-    connect(5,0,10); towns++;
-    connect(5,6,5); towns++;
-    connect(6,7,4); towns++;
-    connect(7,8,2); towns++;
-    connect(8,9,4); towns++;
-    connect(8,10,8); towns++;
-    connect(9,10,3); towns++;
-    connect(10,11,4); towns++;
-    connect(11,12,2); towns++;
-    connect(12,0,3); towns++;
+string towns[13] = {"Spokane", "Spokane Valley", "Deer Park", "Kettle Falls", "Republic", "Wilbur", "Moses Lake", "Ellensburg", "Yakima", "Tri-Cities", "Washtucna", "Pullman", "Oakesdale"};
 
-    
+World::World() {
+    towns = 13;
+    map.resize(towns);
+    connect(0,1,1); 
+    connect(0,2,2); 
+    connect(2,3,3); 
+    connect(3,4,2); 
+    connect(4,5,6); 
+    connect(5,0,10);
+    connect(5,6,5); 
+    connect(6,7,4); 
+    connect(7,8,2); 
+    connect(8,9,4); 
+    connect(8,10,8); 
+    connect(9,10,3); 
+    connect(10,11,4);
+    connect(11,12,2);
+    connect(12,0,3); 
+    resetDijkstra();
 }
 
 void World::connect(int v1, int v2, int w) {
@@ -95,4 +98,12 @@ void World::movePlayer(int np) {
 
 int World::getPlayerPosition() {
     return pos;
+}
+
+void World::printPath(vector<int> p) {
+    for(int i = p.size() - 1; i > 0; i--) {
+        if(i < p.size() - 1 && i >= 1) cout << " -> ";
+        cout << p[i];
+    }
+    cout << endl;
 }

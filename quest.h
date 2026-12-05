@@ -1,3 +1,3 @@
 #pragma once
 
-priority_queue<
+priority_queue<int> quest;

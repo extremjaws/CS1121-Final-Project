@@ -28,6 +28,7 @@ World::World() {
 
 void World::connect(int v1, int v2, int w) {
     map[v1].push_back({v2, w});
+    map[v2].push_back({v1,w});
 }
 
 void World::resetDijkstra() {

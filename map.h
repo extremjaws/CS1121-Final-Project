@@ -8,6 +8,8 @@ using namespace std;
 
 int sToLocation(string s);
 
+string locToString(int l);
+
 class World {
     private:
         vector<vector<pair<int,int>>> map;

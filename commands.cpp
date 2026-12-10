@@ -9,11 +9,12 @@
 using namespace std;
 
 map<string, void(*)(vector<string>&)> commands = {
-    //{"move", movePlayer},
+    {"move", movePlayer},
     //{"quests", getQuests},
     //{"inventory", getInventory},
     {"path", printPath},
-    {"exit", quit}
+    {"exit", quit},
+    {"location", printLocation}
     //{"help", printHelp}
 };
 
@@ -41,11 +42,33 @@ void printPath(vector<string>& args) {
     int end = 0;
     extern World w;
     if (args.size() >= 2) {
-        start = sToLocation(args[1]);
-        end = sToLocation(args[2]);
+        start = w.getPlayerPosition();
+        end = sToLocation(args[1]);
+    } else {
+        cout << "Usage: path <location>" << endl;
+        return;
     }
 
     w.printPath(w.pathfind(start, end));
+}
+
+void movePlayer(vector<string>& args) {
+    extern World w;
+    int loc = sToLocation(args[1]);
+    if (loc == -1) {
+        cout << "Invalid location!" << endl;
+        return;
+    }
+    w.movePlayer(loc);
+}
+
+void printLocation(vector<string>& args) {
+    extern World w;
+    string locName = locToString(w.getPlayerPosition());
+    if(locName == "") {
+        cout << "Error: Player has an invalid position!" << endl; 
+    }
+    cout << "Player is at: " << locName << endl;
 }
 
 void quit(vector<string>& args) {

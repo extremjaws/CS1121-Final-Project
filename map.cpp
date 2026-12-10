@@ -14,6 +14,13 @@ int sToLocation(string s) {
     return -1;
 }
 
+string locToString(int l) {
+    if (l >= 0 && l < townCount) {
+        return towns[l];
+    }
+    return "";
+}
+
 World::World() {
     towns = townCount;
     map.resize(towns);
@@ -113,7 +120,7 @@ int World::getPlayerPosition() {
 void World::printPath(vector<int> p) {
     for(int i = p.size() - 1; i > 0; i--) {
         if(i < p.size() - 1 && i >= 1) cout << " -> ";
-        cout << p[i];
+        cout << locToString(p[i]);
     }
     cout << endl;
 }

@@ -17,3 +17,4 @@ void printHelp(vector<string>& args);
 
 void quit(vector<string>& args);
 
+void printLocation(vector<string>& args);

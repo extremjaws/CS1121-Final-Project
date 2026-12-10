@@ -2,9 +2,17 @@
 #include "player.h"
 #include "map.h"
 #include "Inventory.h"
+#include "commands.h"
+
+using namespace std;
+
+//GLOBALS
+World w;
+
 int main() {
-    World testWorld;
-    testWorld.printPath(testWorld.pathfind(0,8));
-    testWorld.printPath(testWorld.pathfind(7,0));
-    testWorld.printPath(testWorld.pathfind(6,5));
+    while(true) {
+        string cmd;
+        getline(cin, cmd);
+        parseCommand(cmd);
+    }
 }

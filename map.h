@@ -6,6 +6,7 @@
 
 using namespace std;
 
+int sToLocation(string s);
 
 class World {
     private:

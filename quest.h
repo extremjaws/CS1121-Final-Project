@@ -25,16 +25,23 @@ struct quest {
 //compares quest priority
 struct questCompare {
     bool operator()(const quest& a, const quest& b) const {
-            return a.priority < b.priority
+            return a.priority < b.priority;
     }
-}
+};
 
 class questManager {
     private:
-    std::vector<quest> allQuests;
+    std::vector<quests> allQuests;
     std::priority_queue<quest, std::vector<quests>, questCompare> activeQuests;
     int nextId = 1;
+    void rebuildQueue();
 
     public:
-    //TODO: implement functions here
-}
+    int createQuest(std::string name, std::string descriptions, int priority, int objective);
+    bool acceptQuest(int id);
+    bool updateProgress(int id, int amount);
+    bool completeQuest(int id);
+    bool failQuest(int id);
+    void displayQuests();
+    void displayTopQuests();
+};

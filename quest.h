@@ -31,8 +31,8 @@ struct questCompare {
 
 class questManager {
     private:
-    std::vector<quests> allQuests;
-    std::priority_queue<quest, std::vector<quests>, questCompare> activeQuests;
+    std::vector<quest> allQuests;
+    std::priority_queue<quest, std::vector<quest>, questCompare> activeQuests;
     int nextId = 1;
     void rebuildQueue();
 
@@ -44,4 +44,8 @@ class questManager {
     bool failQuest(int id);
     void displayQuests();
     void displayTopQuests();
+    void questMenu();
+    void viewQuestDetails(int id);
+    void createQuestInput();
+    void questManagementMenu();
 };

@@ -151,3 +151,96 @@ void questManager::displayTopQuests(){
     cout << "Description: " << q.descriptions << endl;
 }
 
+void questManager::viewQuestDetails(int id){
+    for(const auto& q : allQuests){
+        if(q.id == id){
+            cout << "\nQuest: " << q.name << endl;
+            cout << "Description: " << q.descriptions << endl;
+            cout << "Progress: " << q.progress << "/" << q.objective << endl;
+            return;
+        }
+    }
+
+    cout << "Quest not found" << endl;
+}
+
+void questManager::questMenu(){
+    int choice;
+    int id;
+
+    do{
+        cout << "\n========== QUEST MENU ==========\n";
+        cout << "1. Open quest journal\n";
+        cout << "2. Accept a quest\n";
+        cout << "3. View highest-priority quest\n";
+        cout << "4. View Quest details\n";
+        cout << "0. Return to game\n";
+
+        if(!(cin >> choice)){
+            if(cin.eof() || cin.bad()){
+                return;
+            }
+
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Please select a valid number" << endl;
+            choice = -1;
+            continue; 
+        }
+
+        switch(choice){
+            case 0:
+            break;
+
+            case 1:
+            displayQuests();
+            break;
+
+            case 2:
+            cout << "Enter quest ID ";
+            if(!(cin >> id)){
+            if(cin.eof() || cin.bad()){
+                return;
+            }
+
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Please select a valid quest ID" << endl;
+            break; 
+        };
+
+            if(acceptQuest(id)){
+                cout << "Quest accepted." << endl;
+            }else{
+                cout << "Invalid quest." << endl;
+            }
+            break;
+
+            case 3:
+            displayTopQuests();
+            break;
+
+            case 4:
+            cout << "Enter the quest ID: " << endl;
+            if(!(cin >> id)){
+            if(cin.eof() || cin.bad()){
+                return;
+            }
+
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Please select a valid quest ID" << endl;
+            break; 
+        }
+            viewQuestDetails(id);
+            break;
+
+            default:
+            cout << "Invalid choice detected.." << endl;
+            break;
+        }
+    }while(choice != 0);
+}
+
+
+

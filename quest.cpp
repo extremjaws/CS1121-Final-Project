@@ -83,3 +83,71 @@ bool questManager::updateProgress(int id, int amount){
     return false;
 }
 
+void questManager::displayQuests(){
+    if(allQuests.empty()){
+        cout << "Placeholder text saying you've got no quests" << endl;
+        return;
+    }
+    cout << left 
+    << setw(5) << "ID"
+    << setw(32) << "Quest name"
+    << setw(12) << "Priority"
+    << setw(12) << "Progress"
+    << setw(12) << "Status"
+    << endl;
+
+    cout << string(73, '-') << endl;
+    for(const auto& q : allQuests){
+        string statusText;
+
+        switch(q.status){
+            case questStatus::Available:
+            statusText = "Available";
+            break;
+
+            case questStatus::Active:
+            statusText = "Active";
+            break;
+
+            case questStatus::Completed:
+            statusText = "Completed";
+            break;
+
+            case questStatus::Failed:
+            statusText = "Failed";
+            break;
+        }
+
+        string progressText = to_string(q.progress) + "/" + to_string(q.objective);
+
+        cout << left 
+        << setw(5) << q.id
+        << setw(32) << q.name
+        << setw(12) << q.priority
+        << setw(12) << progressText
+        << setw(12) << statusText
+        << endl;
+    }
+}
+
+void questManager::displayTopQuests(){
+    if(activeQuests.empty()){
+        cout << "No active quests.";
+        return;
+    }
+
+    const quest& q = activeQuests.top();
+    string progressText = to_string(q.progress) + "/" + to_string(q.objective);
+    cout << string(73, '-') << endl;
+
+    cout << left
+    << setw(5) << q.id
+    << setw(32) << q.name
+    << setw(12) << q.priority
+    << setw(12) << progressText
+    << setw(12) << "Active"
+    << endl;
+
+    cout << "Description: " << q.descriptions << endl;
+}
+

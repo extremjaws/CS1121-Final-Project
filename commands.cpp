@@ -3,14 +3,16 @@
 #include <sstream>
 #include <iostream>
 #include <vector>
+#include <limits>
 #include "commands.h"
 #include "map.h"
+#include "quest.h"
 
 using namespace std;
 
 map<string, void(*)(vector<string>&)> commands = {
     {"move", movePlayer},
-    //{"quests", getQuests},
+    {"quests", getQuests},
     //{"inventory", getInventory},
     {"path", printPath},
     {"exit", quit},
@@ -73,4 +75,11 @@ void printLocation(vector<string>& args) {
 
 void quit(vector<string>& args) {
     exit(EXIT_SUCCESS);
+}
+
+void getQuests(vector<string>& args){
+    extern questManager manager;
+    manager.questMenu();
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 }

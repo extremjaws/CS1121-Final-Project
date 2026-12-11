@@ -1,6 +1,8 @@
 #include "quest.h"
 #include <iostream>
+#include <iomanip>
 #include <queue>
+#include <limits>
 using namespace std;
 
 int questManager::createQuest(string name, string descriptions, int priority, int objective){

@@ -1,12 +1,28 @@
 #include "map.h"
 #include <climits>
 
+#define townCount 13
+
 using namespace std;
 
-string towns[13] = {"Spokane", "Spokane Valley", "Deer Park", "Kettle Falls", "Republic", "Wilbur", "Moses Lake", "Ellensburg", "Yakima", "Tri-Cities", "Washtucna", "Pullman", "Oakesdale"};
+string towns[13] = {"Spokane", "Spokane-Valley", "Deer-Park", "Kettle-Falls", "Republic", "Wilbur", "Moses-Lake", "Ellensburg", "Yakima", "Tri-Cities", "Washtucna", "Pullman", "Oakesdale"};
+
+int sToLocation(string s) {
+    for(int i = 0; i < townCount; i++) {
+        if (s == towns[i]) return i;
+    }
+    return -1;
+}
+
+string locToString(int l) {
+    if (l >= 0 && l < townCount) {
+        return towns[l];
+    }
+    return "";
+}
 
 World::World() {
-    towns = 13;
+    towns = townCount;
     map.resize(towns);
     connect(0,1,1); 
     connect(0,2,2); 
@@ -104,7 +120,7 @@ int World::getPlayerPosition() {
 void World::printPath(vector<int> p) {
     for(int i = p.size() - 1; i > 0; i--) {
         if(i < p.size() - 1 && i >= 1) cout << " -> ";
-        cout << p[i];
+        cout << locToString(p[i]);
     }
     cout << endl;
 }

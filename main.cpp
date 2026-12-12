@@ -1,7 +1,7 @@
 #include <iostream>
 #include "player.h"
 #include "map.h"
-#include "Inventory.h"
+#include "inventory.h"
 #include "commands.h"
 #include "quest.h"
 

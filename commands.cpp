@@ -16,8 +16,8 @@ map<string, void(*)(vector<string>&)> commands = {
     //{"inventory", getInventory},
     {"path", printPath},
     {"exit", quit},
-    {"location", printLocation}
-    //{"help", printHelp}
+    {"location", printLocation},
+    {"help", printHelp}
 };
 
 void parseCommand(string &cmd) { //Used example code from https://www.geeksforgeeks.org/cpp/split-string-by-space-into-vector-in-cpp-stl/
@@ -82,4 +82,13 @@ void getQuests(vector<string>& args){
     manager.questMenu();
 
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
+void printHelp(vector<string>& args) {
+    cout << "move <location>: Moves the player to another location" << endl;
+    cout << "quests: Prints quests" << endl;
+    cout << "location: Prints your current location" << endl;
+    cout << "inventory: Prints all items in your inventory" << endl;
+    cout << "path <location>: Prints the shortest possible path to a given location" << endl;
+    cout << "exit: Leaves the game" << endl;
 }

@@ -12,6 +12,8 @@ World w;
 questManager manager;
 
 int main() {
+    cout << "Welcome to Find Something to do in Eastern Washington: The video game!" << endl;
+    cout << "Enter 'help' for a list of commands" << endl;
     while(true) {
         string cmd;
         getline(cin, cmd);

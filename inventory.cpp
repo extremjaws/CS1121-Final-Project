@@ -44,16 +44,6 @@ while (current != nullptr) {
 return nullptr;
 }
 
-bool searchBool(Node*head, const char* name){
-Node* current = head;
-while (current != nullptr){
-    if(strcmp(current->item, name) == 0){
-        return 1;
-    }
-current = current->next;
-}
-return 0;
-}
 void removeItem(Node*& head, Node*& tail, const char* name){
 Node* current = searchItem(head, name);
 
@@ -92,4 +82,32 @@ while (current != nullptr){
     current = current->next;
 }
 
+}
+
+int main() {
+Node* head = nullptr;
+Node* tail = nullptr;
+
+//Add Test
+addItem(head, tail, "Cougar Gold Cheese");
+addItem(head, tail, "Endless Boredom");
+addItem(head, tail, "Shrimp Pasta");
+
+showInventory(head);
+
+
+//Search test
+Node* found = searchItem(head, "Shrimp Pasta");
+
+if(found != nullptr){
+cout << "Found: " << found->item << endl;}
+else{
+    cout << "Item not found!" << endl;
+}
+
+//Remove Test
+removeItem(head, tail, "Cougar Gold Cheese");
+
+showInventory(head);
+return 0;
 }

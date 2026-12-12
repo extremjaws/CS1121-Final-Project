@@ -10,12 +10,77 @@ Node* next;
 Node* prev;
 };
 
-void addItem(Node*& head, Node*& tail, const char* name);
+void addItem(Node*& head, Node*& tail, const char* name) {
+Node* newNode = new Node;
+newNode->item = new char[strlen(name) + 1]; //Allocate memory
 
-Node* searchItem(Node* head, const char* name);
+strcpy(newNode->item, name);//Copy Name
 
-void removeItem(Node*& head, Node*& tail, const char* name);
+newNode->next = nullptr;//Initialize
+newNode->prev = nullptr;
 
-void showInventory(Node* head);
+//If its empty set the new node as the head and tail
+if (head == nullptr) {
+head = newNode;
+tail = newNode;
+}
+//Otherwise connect the new node to the old tail node and update the tail
+else {
+tail->next = newNode;
+newNode->prev = tail;
+tail = newNode;
+}
+}
 
-bool searchBool(Node*head, const char* name);
+Node* searchItem(Node* head, const char* name){
+Node* current = head;
+
+while (current != nullptr) {
+    if(strcmp(current->item, name) == 0){
+        return current;
+    }
+
+    current = current->next;
+}
+return nullptr;
+}
+
+void removeItem(Node*& head, Node*& tail, const char* name){
+Node* current = searchItem(head, name);
+
+//Check for item
+if (current == nullptr) {
+    cout << "Item not Found" << endl;
+    return;
+}
+//Update the previous node
+if (current->prev != nullptr) {
+current->prev->next = current->next;
+}
+else {
+    head = current->next;
+}
+//Update
+if(current->next != nullptr) {
+    current->next->prev = current->prev;
+}
+else {
+    tail = current->prev;
+}
+
+//Cleanup
+delete[] current->item;
+delete current;
+
+cout << "Item Removed from Inventory!" << endl;
+}
+
+void showInventory(Node* head) {
+Node* current = head;
+cout << "Inventory:" << endl;
+while (current != nullptr){
+    cout << current->item << endl;
+    current = current->next;
+}
+
+}

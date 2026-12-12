@@ -16,7 +16,7 @@ class World {
         vector<int> distances;
         vector<int> previous;
         vector<bool> visited;
-        int pos;
+        int pos = 0;
         int towns;
 
         void connect(int v1, int v2, int w);

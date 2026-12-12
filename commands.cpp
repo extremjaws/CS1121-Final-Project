@@ -12,6 +12,7 @@ using namespace std;
 
 map<string, void(*)(vector<string>&)> commands = {
     {"move", movePlayer},
+    {"backtrack", backtrackPlayer},
     {"quests", getQuests},
     //{"inventory", getInventory},
     {"path", printPath},
@@ -55,6 +56,11 @@ void printPath(vector<string>& args) {
 }
 
 void movePlayer(vector<string>& args) {
+    if (args.size() < 2) {
+        cout << "Usage: move <location>" << endl;
+        return;
+    }
+
     extern World w;
     int loc = sToLocation(args[1]);
     if (loc == -1) {
@@ -62,6 +68,15 @@ void movePlayer(vector<string>& args) {
         return;
     }
     w.movePlayer(loc);
+}
+
+void backtrackPlayer(vector<string>&) {
+    extern World w;
+    if (w.backtrackPlayer()) {
+        cout << "Backtracked to " << locToString(w.getPlayerPosition()) << "." << endl;
+    } else {
+        cout << "No previous town to backtrack to." << endl;
+    }
 }
 
 void printLocation(vector<string>& args) {
@@ -86,6 +101,7 @@ void getQuests(vector<string>& args){
 
 void printHelp(vector<string>& args) {
     cout << "move <location>: Moves the player to another location" << endl;
+    cout << "backtrack: Returns to the previous town" << endl;
     cout << "quests: Prints quests" << endl;
     cout << "location: Prints your current location" << endl;
     cout << "inventory: Prints all items in your inventory" << endl;

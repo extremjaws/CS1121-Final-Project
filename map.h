@@ -3,6 +3,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include "travel_history.h"
 
 using namespace std;
 
@@ -17,6 +18,7 @@ class World {
         vector<int> previous;
         vector<bool> visited;
         int pos = 0;
+        TravelHistory travelHistory;
         int towns;
 
         void connect(int v1, int v2, int w);
@@ -31,5 +33,6 @@ class World {
         int getPlayerPosition();
         vector<int> pathfind(int start, int end);
         void movePlayer(int np);
+        bool backtrackPlayer();
         void printPath(vector<int> p);
 };

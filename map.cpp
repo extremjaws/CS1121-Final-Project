@@ -110,7 +110,16 @@ vector<int> World::pathfind(int start, int end) {
 }
 
 void World::movePlayer(int np) {
+    if (np < 0 || np >= towns || np == pos) {
+        return;
+    }
+
+    travelHistory.recordMove(pos);
     pos = np;
+}
+
+bool World::backtrackPlayer() {
+    return travelHistory.backtrack(pos);
 }
 
 int World::getPlayerPosition() {

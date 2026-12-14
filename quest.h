@@ -48,4 +48,5 @@ class questManager {
     void viewQuestDetails(int id);
     void createQuestInput();
     void questManagementMenu();
+    bool updateDescription(int id, std::string descriptions);
 };

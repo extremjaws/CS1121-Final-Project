@@ -19,7 +19,8 @@ int main() {
 
     //3 here is the quest priority, 3 = main quest, 2 = side quest, 1 = optional quest
     wsuQuest = manager.createQuest( "Fear and Loathing in WSU",  
-        "Bored in Spokane, you hear of a party hosted by some friends down by Pullman. The allure of WSU parties await thee! Travel to Pullman to join the party", 
+        "Bored in Spokane, you hear of a party hosted by some friends down by Pullman. 
+        The allure of WSU parties await thee! Travel to Pullman to join the party", 
         3,  
         1);
 
@@ -33,7 +34,16 @@ int main() {
         parseCommand(cmd);
 
         if(w.getPlayerPosition() == sToLocation("Pullman")){
-            manager.updateProgress(wsuQuest, 1);
+            if(manager.updateProgress(wsuQuest, 1)){
+                manager.updateDescription(
+                    wsuQuest,
+                    "Turns out the invitation was two weeks old and everyone
+                    is stressed out for finals. You get an ice cold energy 
+                    drink for your troubles."
+                )
+            }
         }
+
+        
     }
 }

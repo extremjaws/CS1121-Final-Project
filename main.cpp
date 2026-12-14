@@ -27,5 +27,3 @@ int main() {
         parseCommand(cmd);
     }
 }
-
-//when the game starts, it looks like nothing happens, a startup message/help would be much needed here

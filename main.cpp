@@ -1,5 +1,4 @@
 #include <iostream>
-#include "player.h"
 #include "map.h"
 #include "inventory.h"
 #include "commands.h"

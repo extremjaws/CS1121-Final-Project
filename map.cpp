@@ -114,8 +114,17 @@ void World::movePlayer(int np) {
         return;
     }
 
-    travelHistory.recordMove(pos);
-    pos = np;
+    bool connected = false;
+    for(int i = 0; i < map[pos].size(); i++) {
+        if(map[pos][i].first == np) connected = true;
+    }
+
+    if(connected) {
+        travelHistory.recordMove(pos);
+        pos = np;
+    } else {
+        cout << "Can't move there; no connection!" << endl;
+    }
 }
 
 bool World::backtrackPlayer() {

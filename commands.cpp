@@ -8,6 +8,7 @@
 #include "commands.h"
 #include "map.h"
 #include "quest.h"
+#include "inventory.h"
 
 using namespace std;
 
@@ -15,7 +16,7 @@ map<string, void(*)(vector<string>&)> commands = {
     {"move", movePlayer},
     {"backtrack", backtrackPlayer},
     {"quests", getQuests},
-    //{"inventory", getInventory},
+    {"inventory", getInventory},
     {"path", printPath},
     {"exit", quit},
     {"location", printLocation},
@@ -56,6 +57,11 @@ void printPath(vector<string>& args) {
     }
 
     w.printPath(w.pathfind(start, end));
+}
+
+void getInventory(vector<string>& args) {
+    extern Node* invHead;
+    showInventory(invHead);
 }
 
 void movePlayer(vector<string>& args) {

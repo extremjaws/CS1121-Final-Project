@@ -10,6 +10,8 @@ using namespace std;
 //GLOBALS
 World w;
 questManager manager;
+Node* invHead = nullptr;
+Node* invTail = nullptr;
 
 int main() {
     cout << "Welcome to Find Something to do in Eastern Washington: The video game!" << endl;

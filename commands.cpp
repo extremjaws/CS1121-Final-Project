@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 #include <limits>
+#include <algorithm>
 #include "commands.h"
 #include "map.h"
 #include "quest.h"
@@ -32,6 +33,8 @@ void parseCommand(string &cmd) { //Used example code from https://www.geeksforge
             tokens[i][j] = tolower(tokens[i][j]);
         }
     }*/
+
+    transform(tokens[0].begin(), tokens[0].end(), tokens[0].begin(), ::tolower);
 
     if(commands[tokens[0]]) { // Example from https://www.geeksforgeeks.org/cpp/cpp-map-of-functions/
         commands[tokens[0]](tokens);

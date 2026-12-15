@@ -12,7 +12,7 @@ World w;
 questManager manager;
 Node* invHead = nullptr;
 Node* invTail = nullptr;
-
+bool ketQuestAccepted = false;
 //Quests within Globals
 int wsuQuest;
 int republicQuest;
@@ -51,7 +51,7 @@ int main() {
                     "is stressed out for finals. You get an ice cold energy "
                     "drink for your troubles. I wonder if the pawn shop in Spokane would have a use for this? "
                 );
-
+                if(!ketFallQuest){
                 ketFallQuest = manager.createQuest(
                     "Kettle Cornucopia",
                     "One of the friends searched up Kettle-Falls saying there's "
@@ -59,7 +59,8 @@ int main() {
                     "secrets!",
                     2,
                     1
-                );                
+                );        
+            }        
             }
             if (state == 0) {
                 state = 1;

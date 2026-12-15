@@ -56,7 +56,16 @@ int main() {
                     1
                 );
 
-                manager.acceptQuest(republicQuest);
+                manager.acceptQuest(ketFallQuest);
+
+                ketFallQuest = manager.createQuest(
+                    "Kettle Cornucopia",
+                    "One of the friends searched up Kettle Falls saying there's "
+                    "kettle corn to die for up there. Go up there and discover its"
+                    "secrets!",
+                    2,
+                    1
+                );
             }
         }
 

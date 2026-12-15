@@ -32,7 +32,7 @@ int main() {
         "Bored in Spokane, you hear of a party hosted by some friends down by Pullman. "
         "The allure of WSU parties await thee! Travel to Pullman to join the party", 
         3,  
-        1);
+        2);
 
     manager.acceptQuest(wsuQuest);
 
@@ -49,23 +49,12 @@ int main() {
                     wsuQuest,
                     "Turns out the invitation was two weeks old and everyone "
                     "is stressed out for finals. You get an ice cold energy "
-                    "drink for your troubles."
+                    "drink for your troubles. I wonder if the pawn shop in Spokane would have a use for this? "
                 );
-
-                republicQuest = manager.createQuest(
-                    "Republic of Fun?",
-                    "One of the friends hyped up Republic saying there "
-                    "could be some stuff up to see. They could be lying "
-                    "but boredom be damned, might as well go visit there!",
-                    2,
-                    1
-                );
-
-                manager.acceptQuest(ketFallQuest);
 
                 ketFallQuest = manager.createQuest(
                     "Kettle Cornucopia",
-                    "One of the friends searched up Kettle Falls saying there's "
+                    "One of the friends searched up Kettle-Falls saying there's "
                     "kettle corn to die for up there. Go up there and discover its"
                     "secrets!",
                     2,
@@ -73,13 +62,14 @@ int main() {
                 );                
             }
             if (state == 0) {
-                state++;
+                state = 1;
                 addItem(invHead, invTail, "Energy Drink");
+                cout << "Energy drink acquired. Quest updated." << endl;
             }
         }
 
         if(w.getPlayerPosition() == sToLocation("Spokane") && searchBool(invHead, "Energy Drink")) {
-            manager.completeQuest(ketFallQuest);
+            manager.completeQuest(wsuQuest);
             mlakeQuest = manager.createQuest(
                 "Moses",
             "You have a lot of student loans to repay. Go to Moses-Lake and use your staff to part the lake and find some treasure. "
@@ -92,10 +82,11 @@ int main() {
 
         if(w.getPlayerPosition() == sToLocation("Moses-Lake")) {
             if (state == 1) {
-                state++;
+                state = 2;
                 addItem(invHead,invTail, "Treasure");
                 manager.completeQuest(mlakeQuest);
 
+                cout << "Another quest has appeared." << endl;
                 tcQuest = manager.createQuest(
                     "Level Up",
                     "You could go sell this treasure, but you determine that you can make a career out of this. "
@@ -109,27 +100,35 @@ int main() {
         }
 
         if(w.getPlayerPosition() == sToLocation("Tri-Cities") && state == 2) {
-            state++;
+            state = 3;
             addItem(invHead, invTail, "Valorant Cheat Client");
             manager.completeQuest(tcQuest);
 
             removeItem(invHead, invTail, "Treasure");
 
             fQuest = manager.createQuest("Endgame",
-            "Your career is about to start. Head to the esports arena in Spokane-Valley and show off what you just bou--- I mean practiced for. ",
+            "Your career is about to start. Head to the esports arena in Spokane-Valley and show off what you just boug-- I mean practiced for. ",
             3,
             1);
+            manager.acceptQuest(fQuest);
+            cout << "Another quest has appeared." << endl;
         }
 
+        if(w.getPlayerPosition() == sToLocation("Spokane-Valley") && state == 3) {
+            state = 4;
+            manager.completeQuest(fQuest);
+            cout << "Congratulations! You have found something to consume your time in eastern washington and have become the best gamer the region has ever seen" << endl;
+        }
 
         if(w.getPlayerPosition() == sToLocation("Kettle-Falls")){
-            if(manager.updateProgress(wsuQuest, 1)){
+            if(manager.updateProgress(ketFallQuest, 1)){
                 manager.updateDescription(
                     ketFallQuest,
                     "You got some kettle corn, it was certainly something else..., "
                     "Mediocre kettle corn acquired."
                         );
                     }
+                addItem(invHead, invTail, "Mediocre Kettle Corn");
             }
         }
 }

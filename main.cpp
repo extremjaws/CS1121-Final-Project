@@ -127,8 +127,8 @@ int main() {
                     "You got some kettle corn, it was certainly something else..., "
                     "Mediocre kettle corn acquired."
                         );
+                    addItem(invHead, invTail, "Mediocre Kettle Corn");
                     }
-                addItem(invHead, invTail, "Mediocre Kettle Corn");
             }
         }
 }

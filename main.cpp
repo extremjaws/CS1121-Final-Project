@@ -65,10 +65,18 @@ int main() {
                     "secrets!",
                     2,
                     1
-                );
+                );                
             }
         }
 
-
+if(w.getPlayerPosition() == sToLocation("ketFallQuest")){
+    if(manager.updateProgress(wsuQuest, 1)){
+        manager.updateDescription(
+            ketFallQuests,
+            "You got some kettle corn, it was certainly something else..., "
+            "Mediocre kettle corn acquired."
+                );
+            }
     }
+}
 }

@@ -17,6 +17,11 @@ Node* invTail = nullptr;
 int wsuQuest;
 int republicQuest;
 int ketFallQuest;
+int mlakeQuest;
+int tcQuest;
+int fQuest;
+
+int state = 0;
 
 int main() {
     cout << "Welcome to Find Something to do in Eastern Washington: The video game!" << endl;
@@ -67,16 +72,64 @@ int main() {
                     1
                 );                
             }
+            if (state == 0) {
+                state++;
+                addItem(invHead, invTail, "Energy Drink");
+            }
         }
 
-if(w.getPlayerPosition() == sToLocation("ketFallQuest")){
-    if(manager.updateProgress(wsuQuest, 1)){
-        manager.updateDescription(
-            ketFallQuests,
-            "You got some kettle corn, it was certainly something else..., "
-            "Mediocre kettle corn acquired."
+        if(w.getPlayerPosition() == sToLocation("Spokane") && searchBool(invHead, "Energy Drink")) {
+            manager.completeQuest(ketFallQuest);
+            mlakeQuest = manager.createQuest(
+                "Moses",
+            "You have a lot of student loans to repay. Go to Moses-Lake and use your staff to part the lake and find some treasure. "
+            "I'm sure the pawn shop won't question a thing. ",
+            3,
+            1);
+            manager.acceptQuest(mlakeQuest);
+            removeItem(invHead, invTail, "Energy Drink");
+        }
+
+        if(w.getPlayerPosition() == sToLocation("Moses-Lake")) {
+            if (state == 1) {
+                state++;
+                addItem(invHead,invTail, "Treasure");
+                manager.completeQuest(mlakeQuest);
+
+                tcQuest = manager.createQuest(
+                    "Level Up",
+                    "You could go sell this treasure, but you determine that you can make a career out of this. "
+                    "You think I mean treasure hunting? Pfft. Nah. "
+                    "Go to the Tri-Cities and buy yourself some cheats for your favorite video game.",
+                    3,
+                    1
                 );
+                manager.acceptQuest(tcQuest);
             }
-    }
-}
+        }
+
+        if(w.getPlayerPosition() == sToLocation("Tri-Cities") && state == 2) {
+            state++;
+            addItem(invHead, invTail, "Valorant Cheat Client");
+            manager.completeQuest(tcQuest);
+
+            removeItem(invHead, invTail, "Treasure");
+
+            fQuest = manager.createQuest("Endgame",
+            "Your career is about to start. Head to the esports arena in Spokane-Valley and show off what you just bou--- I mean practiced for. ",
+            3,
+            1);
+        }
+
+
+        if(w.getPlayerPosition() == sToLocation("Kettle-Falls")){
+            if(manager.updateProgress(wsuQuest, 1)){
+                manager.updateDescription(
+                    ketFallQuest,
+                    "You got some kettle corn, it was certainly something else..., "
+                    "Mediocre kettle corn acquired."
+                        );
+                    }
+            }
+        }
 }

@@ -12,7 +12,11 @@ World w;
 questManager manager;
 Node* invHead = nullptr;
 Node* invTail = nullptr;
+
+//Quests within Globals
 int wsuQuest;
+int republicQuest;
+int ketFallQuest;
 
 int main() {
     cout << "Welcome to Find Something to do in Eastern Washington: The video game!" << endl;
@@ -42,6 +46,17 @@ int main() {
                     "is stressed out for finals. You get an ice cold energy "
                     "drink for your troubles."
                 );
+
+                republicQuest = manager.createQuest(
+                    "Republic of Fun?",
+                    "One of the friends hyped up Republic saying there "
+                    "could be some stuff up to see. They could be lying "
+                    "but boredom be damned, might as well go visit there!",
+                    2,
+                    1
+                );
+
+                manager.acceptQuest(republicQuest);
             }
         }
 

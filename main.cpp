@@ -10,12 +10,9 @@ using namespace std;
 //GLOBALS
 World w;
 questManager manager;
-<<<<<<< HEAD
 Node* invHead = nullptr;
 Node* invTail = nullptr;
-=======
 int wsuQuest;
->>>>>>> 322b5512f5dbfedfb496a89c4cb452d46e7e9145
 
 int main() {
     cout << "Welcome to Find Something to do in Eastern Washington: The video game!" << endl;

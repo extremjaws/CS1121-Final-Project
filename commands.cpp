@@ -24,6 +24,7 @@ map<string, void(*)(vector<string>&)> commands = {
 };
 
 void parseCommand(string &cmd) { //Used example code from https://www.geeksforgeeks.org/cpp/split-string-by-space-into-vector-in-cpp-stl/
+    if(cmd == "") return; 
     vector<string> tokens;
     string s;
     stringstream ss(cmd);

@@ -242,5 +242,14 @@ void questManager::questMenu(){
     }while(choice != 0);
 }
 
-
+bool questManager::updateDescription(int id, string descriptions){
+    for(auto& q : allQuests){
+        if(q.id == id){
+            q.descriptions = descriptions;
+            rebuildQueue();
+            return true;
+        }
+    }
+    return false;
+}
 
